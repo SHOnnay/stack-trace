@@ -4,3 +4,5 @@ renders/video-tmp/
 release/
 .DS_Store
 *.zip
+.vercel
+.env*
