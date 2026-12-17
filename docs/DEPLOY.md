@@ -28,8 +28,10 @@ command `bash scripts/build-release.sh`, and the output directory `release/site`
 Vercel the build takes the production address from `VERCEL_PROJECT_PRODUCTION_URL`
 for the link-preview tags and the sitemap.
 
-- **From GitHub:** the Vercel project is connected to this repository. A push to
-  `main` deploys to production. Other branches get preview URLs.
+- **From GitHub:** connect the Vercel project to this repository (Vercel dashboard >
+  stack-trace-story > Settings > Git, which asks to grant the Vercel GitHub app access
+  to the repository; or `vercel git connect` once access is granted). After that, a
+  push to `main` deploys to production and other branches get preview URLs.
 - **From the command line**, at the repository root:
 
   ```sh
