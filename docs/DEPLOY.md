@@ -12,7 +12,6 @@ browser needs into a clean directory. Deploy that directory, never the project r
 - `css/`, `js/` (including `js/vendor/` GSAP), `fonts/` (woff2 files and their OFL licences)
 - `favicon.svg`, `apple-touch-icon.png`, `og-image.png`
 - `CREDITS.md`, `THIRD_PARTY_NOTICES.md`, `LICENSING.md`, `robots.txt`, and `sitemap.xml` (only when `SITE_URL` is set)
-- `vercel.json` (Vercel only; it sets the response headers)
 
 The build fails if a local path or any of these leaks into the output: `dev/`, `tests/`,
 `scripts/`, `docs/`, `renders/`, `studies/`, `node_modules/` or `.git/`.

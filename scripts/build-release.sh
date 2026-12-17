@@ -23,7 +23,6 @@ DIRS=(css js fonts)
 rm -rf "$OUT"; mkdir -p "$OUT"
 cp "${PAGES[@]}" "${FILES[@]}" "$OUT/"
 for d in "${DIRS[@]}"; do cp -R "$d" "$OUT/"; done
-cp vercel.json "$OUT/" 2>/dev/null || true
 
 # 404 page: its <base> must point at wherever the site is served from
 sedi "s|<base href=\"/\">|<base href=\"${BASE_PATH}\">|" "$OUT/404.html"
