@@ -1,0 +1,31 @@
+# Fallback host: GitHub Pages. The primary host is Vercel (vercel.json).
+# Runs only when started by hand (Actions > Deploy to GitHub Pages > Run workflow), after
+# Settings > Pages > Source is set to "GitHub Actions". GitHub Pages is free for public repositories.
+name: Deploy to GitHub Pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the public directory for the repository sub-path
+        run: |
+          BASE_PATH="/${GITHUB_REPOSITORY#*/}/" \
+          SITE_URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}" \
+          OUT=release/site-pages bash scripts/build-release.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: release/site-pages
+      - id: deployment
+        uses: actions/deploy-pages@v4

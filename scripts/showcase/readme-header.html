@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STACK TRACE README header</title>
+<!-- The README's header (1280×440) and, with ?social, the 1280×640 social preview. Rendered to PNG with Playwright. -->
+<link rel="stylesheet" href="../../css/fonts.css">
+<style>
+  html, body { margin: 0; width: 1280px; height: 440px; overflow: hidden; }
+  body { position: relative; background: #ffb21a; color: #0d0a02; font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+  .mark { position: absolute; left: 56px; top: 38px; margin: 0; font-weight: 800; font-size: 178px; letter-spacing: -0.065em; line-height: .8; }
+  .cur { display: inline-block; width: .36em; height: .74em; background: #0d0a02; margin-left: .04em; vertical-align: -0.02em; }
+  .sub { position: absolute; left: 60px; top: 268px; margin: 0; font-weight: 700; font-size: 25px; letter-spacing: -0.01em; }
+  .url { position: absolute; right: 56px; top: 272px; margin: 0; font: 600 18px/1 'JetBrains Mono', monospace; }
+  .map { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: #0f2f9e; }
+  svg { position: absolute; inset: 0; }
+  .lbl { font: 700 15px 'Bricolage Grotesque', sans-serif; fill: #e8eeff; }
+  /* ?social: the 1280×640 link-preview card */
+  .social, .social body { height: 640px; }
+  .social .mark { top: 64px; font-size: 196px; line-height: .82; }
+  .social .sub { top: 438px; } .social .url { top: 442px; }
+  .ref { font: 500 11px 'JetBrains Mono', monospace; fill: #9fb3f5; }
+</style>
+</head>
+<body>
+<p class="mark">STACK TRACE<span class="cur"></span></p>
+<p class="sub">Learning to code when the machine already can.</p>
+<p class="url" id="url"></p>
+<div class="map">
+  <svg viewBox="0 0 1280 104" width="1280" height="104">
+    <!-- the trace, read as a route: spans dotted, the stack solid, the break in red -->
+    <path d="M60 58 H560" stroke="#e8eeff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.01 14" fill="none"/>
+    <path d="M560 58 H1040" stroke="#e8eeff" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M1040 58 H1110" stroke="#ff3b1f" stroke-width="7" fill="none"/>
+    <path d="M1118 58 H1196" stroke="#ff3b1f" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+    <g fill="#0f2f9e" stroke="#e8eeff" stroke-width="3.5">
+      <circle cx="60" cy="58" r="8"/><circle cx="310" cy="58" r="8"/><rect x="552" y="44" width="16" height="28" rx="8"/><rect x="800" y="44" width="16" height="28" rx="8"/><rect x="1032" y="44" width="16" height="28" rx="8"/>
+    </g>
+    <circle cx="1206" cy="58" r="10" fill="none" stroke="#ff3b1f" stroke-width="3.5"/><path d="M1199 58 H1213" stroke="#ff3b1f" stroke-width="3.5"/>
+    <rect x="1104" y="30" width="10" height="18" fill="#ffb21a"/>
+    <text class="lbl" x="44" y="30">Gateway</text><text class="lbl" x="276" y="30">Checkout API</text><text class="lbl" x="510" y="30">Order service</text><text class="lbl" x="784" y="30">Queue</text><text class="lbl" x="976" y="30">Payments worker</text>
+    <text class="ref" x="44" y="90">span · POST /checkout</text><text class="ref" x="276" y="90">span · POST /api/checkout</text><text class="ref" x="510" y="90">span · orders.checkout</text><text class="ref" x="784" y="90">workers/queue.js:88</text><text class="ref" x="976" y="90">payments/charge.js:42</text>
+  </svg>
+</div>
+<script>
+  if (new URLSearchParams(location.search).has('social')) { document.documentElement.classList.add('social'); document.querySelector('.mark').innerHTML = 'STACK<br>TRACE<span class="cur"></span>'; }
+  document.getElementById('url').textContent = new URLSearchParams(location.search).get('url') || '';
+  document.fonts.ready.then(() => { document.documentElement.dataset.ready = '1'; });
+</script>
+</body>
+</html>

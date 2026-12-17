@@ -1,0 +1,37 @@
+/* Chapter-to-chapter hand-offs that live in the chapters themselves. */
+/* lean -> incident: the failure spreads through the wall, then the ground turns to the incident's red */
+.ch--lean .stage { background: color-mix(in srgb, var(--alarm-deep) calc(var(--rk, 0) * 100%), var(--clean)); }
+
+/* review -> close: the caught line arrives with its cursor and is deleted before the machine types */
+.close__caret { display: inline-block; width: .55em; height: 1.05em; vertical-align: -0.18em; margin-left: .06em; }
+.close__typed.is-caught { color: var(--alarm); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+/* flood -> lean: the wall is there before it fills, so the flood's grey grid lands on real squares */
+.wall i { opacity: 1; transform: none; background: var(--clean-line); }
+.wall i.on { background: var(--clean-accent); }
+.wall i.you.on { background: var(--amber); }
+.wall i.red, .wall i.you.red { background: var(--alarm); }
+
+/* incident -> trace: the trace section overlaps the incident by one screen and stays invisible until its
+   stage pins, then redraws the incident's strip in the same place and swallows it */
+.ch--trace { margin-top: -100vh; margin-top: -100svh; background: transparent; }
+.ch--trace .stage { visibility: hidden; }
+.ch--trace.is-stuck .stage { visibility: visible; }
+.no-js .ch--trace { margin-top: 0; } .no-js .ch--trace .stage { visibility: visible; }
+
+/* the signature: "Begin" typed in ink with the title's motion, the poster's ink cursor after it */
+.close__word { color: #0d0a02; letter-spacing: -0.065em; white-space: nowrap; }
+.close__word span { display: inline-block; font-variation-settings: 'wght' var(--wg, 800), 'wdth' var(--wd, 100); opacity: var(--on, 1); }
+.close__ink { display: inline-block; width: .26em; height: .6em; margin-left: .07em; background: #0d0a02; vertical-align: 0.02em; }
+.close__ink.blink { animation: blink 1.06s steps(1) infinite; }
+html.still .close__ink.blink { animation: none; }
+.close__go .close__say { color: #0d0a02; }
+@media (prefers-reduced-motion: reduce) { .close__ink.blink { animation: none; } }
+@media (max-width: 700px) {
+  /* phone: the signature turns on its side like the title did at the start, and fills the height */
+  .close__word { font-size: 54vw; left: calc(var(--margin) - .04em); top: calc(100% - 92px); bottom: auto; transform-origin: 0 0; transform: rotate(-90deg); line-height: .8; }
+}
+.close__go { color: #0d0a02; }
+
+/* Skip: a thumb-sized hit area without moving the line it sits on */
+.editor__skip { display: inline-block; padding: 12px 8px; margin: -12px -8px -12px auto; }

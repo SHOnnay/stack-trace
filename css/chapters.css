@@ -1,0 +1,14 @@
+/* Flood and climb chapters: glyph typography and the zoom-out (overrides story.css). */
+
+/* FLOOD: the lines are drawn by the canvas out of glyph cells; the headings stay in the document, invisible. */
+.ch--flood .flood__line { color: transparent; opacity: 1; transform: none; pointer-events: none; }
+.ch--flood .flood__line > span { background: none; }
+
+/* CLIMB: one canvas that zooms out from a line to the regions; the steps sit above it */
+.ch--climb .climb__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ch--climb .climb__steps { z-index: 1; }
+@media (max-width: 700px) {
+  .ch--climb .climb__steps { gap: 12px 14px; }
+  .ch--climb .climb__steps b { font-size: 19px; }
+  .ch--climb .climb__steps span { font-size: 13px; }
+}

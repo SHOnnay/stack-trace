@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STACK TRACE — learning to code when the machine already can</title>
+<meta name="description" content="A story about growing from your first line of code to architect-grade judgment in the age of AI, and a field guide for doing it.">
+<meta name="theme-color" content="#ffb21a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STACK TRACE">
+<meta property="og:title" content="STACK TRACE — learning to code when the machine already can">
+<meta property="og:description" content="A story about growing from your first line of code to architect-grade judgment in the age of AI, and a field guide for doing it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/diff.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/transit.css">
+<link rel="stylesheet" href="css/chapters.css">
+<link rel="stylesheet" href="css/transitions.css">
+</head>
+<body data-nav="void" class="story">
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="index.html">stack trace<span class="cur" aria-hidden="true"></span></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html" aria-current="page">Story</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="bughunt.html">Bug Hunt</a>
+    <a href="guide.html">Field Guide</a>
+    <a href="manifesto.html">Manifesto</a>
+    <a class="btn" href="roadmap.html" data-continue>Start at L0</a>
+  </nav>
+  <button class="nav__menu" type="button" aria-expanded="false">Menu</button>
+</header>
+
+<!-- The protagonist: one amber cursor that travels through every chapter. -->
+<div class="actor" id="actor" aria-hidden="true"></div>
+
+<main>
+
+<!-- 0 · HERO: fall into the cursor, then through it -->
+<section class="ch ch--hero" data-ch="hero" data-theme="amber" data-start="top top" id="top" style="--len: 300vh">
+  <div class="stage">
+    <div class="hx__iris">
+      <div class="hx__poster">
+        <h1 class="hx__w hx__w1" aria-label="Stack trace"><span aria-hidden="true">S</span><span aria-hidden="true">t</span><span aria-hidden="true">a</span><span aria-hidden="true">c</span><span aria-hidden="true">k</span></h1>
+        <p class="hx__w hx__w2" aria-hidden="true"><span>t</span><span>r</span><span>a</span><span>c</span><span>e</span></p>
+        <p class="hx__lede">Learning to code when the machine already can.</p>
+        <a class="btn hx__go" href="#hello">Begin <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <canvas class="hx__cv" aria-hidden="true"></canvas>
+    <div class="hx__hello" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 1 · HELLO WORLD: you type it, you run it, then the machine copies you -->
+<section class="ch ch--hello" data-ch="hello" data-theme="void" data-start="top top" id="hello" style="--len: 190vh">
+  <div class="stage">
+    <h2 class="hello__title">Your first line.</h2>
+    <div class="editor" data-ui>
+      <div class="editor__bar"><span>first.py</span><span class="editor__hint">press any key to type</span></div>
+      <button class="editor__code" type="button" aria-label="Type the next characters">
+        <code><span class="typed"></span><span class="caret" aria-hidden="true"></span><span class="ghost"></span></code>
+      </button>
+      <div class="editor__out" hidden><code><span class="out__line">hello, world</span></code></div>
+      <div class="editor__actions">
+        <button class="btn" type="button" data-run disabled>Run <span aria-hidden="true">⏎</span></button>
+        <button class="btn btn--ghost" type="button" data-auto><span>Type it for me</span></button>
+        <a class="editor__skip" href="#flood">Skip</a>
+      </div>
+    </div>
+    <canvas class="hello__mc" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<!-- 2 · THE FLOOD: the machine's output takes the room -->
+<section class="ch ch--flood" data-ch="flood" data-theme="flood" id="flood" style="--len: 150vh">
+  <div class="stage">
+    <canvas class="flood__canvas" aria-hidden="true"></canvas>
+    <h2 class="flood__line flood__line--a rv" data-in=".08,.18" data-out=".4,.48"><span>Then the machine learned to type.</span></h2>
+    <h2 class="flood__line flood__line--b rv" data-in=".56,.64" data-out=".8,.86"><span>Why learn this now?</span></h2>
+  </div>
+</section>
+
+<!-- 3 · LEANING: everything shipped, almost nothing understood -->
+<section class="ch ch--lean" data-ch="lean" data-theme="clean" id="lean" style="--len: 165vh">
+  <div class="stage">
+    <h2 class="lean__title rv" data-in="0,.1">So you leaned on it.</h2>
+    <div class="wall" aria-hidden="true"></div>
+    <div class="lean__nums">
+      <p class="num num--shipped"><span class="num__v" data-count="48210">0</span><span class="num__l">lines shipped</span></p>
+      <p class="num num--you"><span class="num__v" data-count="1904">0</span><span class="num__l">lines you could explain</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · THE INCIDENT: the system fails, the quick fixes make it worse -->
+<section class="ch ch--incident" data-ch="incident" data-theme="alarm" data-start="top 30%" id="incident" style="--len: 190vh">
+  <div class="stage">
+    <p class="inc__clock rv" data-in="0,.06"><span>3:07</span><span>AM</span></p>
+    <p class="inc__rate rv" data-in=".1,.16"><b data-rate>0%</b> of checkouts failing</p>
+    <svg class="inc__sys" viewBox="0 40 1200 260" role="img" aria-label="The checkout system: gateway, checkout API, order service, queue, payments worker and payment provider. Requests start failing between the payments worker and the provider."></svg>
+    <ol class="fixes" aria-label="What the AI suggested">
+      <li class="fix rv" data-in=".28,.33"><code>res?.id</code><span>Crash gone. Orders marked paid, charge unknown.</span></li>
+      <li class="fix rv" data-in=".45,.5"><code>restart the worker</code><span>Queue backs up. Customers retry.</span></li>
+      <li class="fix rv" data-in=".62,.67"><code>“Can you describe your system?”</code><span>You couldn't.</span></li>
+    </ol>
+    <h2 class="inc__truth rv" data-in=".78,.86">It didn't know your system. <em>Neither did you.</em></h2>
+  </div>
+</section>
+
+<!-- 5 · THE TRACE BECOMES THE SYSTEM (signature) -->
+<section class="ch ch--trace" data-ch="trace" data-theme="blue" id="trace" data-start="top top" style="--len: 450vh">
+  <div class="stage">
+    <canvas class="tr__canvas" role="img" aria-label="The incident collapses into the cursor and the error report prints: the payments worker's stack trace, then the spans that share its trace ID. Read bottom-up, each line becomes a station: the worker's own frames (payments worker, queue, Promise.all, retry) as a solid line with file and line; the upstream services (order service, checkout API, gateway) as a dotted line known from distributed tracing. Dashed and tagged: what neither shows, the orders database, the payment provider found in the logs by request ID, four queue workers and a 10 second timeout. The line breaks between the payments worker and the provider."></canvas>
+    <h2 class="tr__read rv" data-in=".13,.16" data-out=".3,.34">Read it. One line at a time.</h2>
+    <h2 class="sr-only">The error was a map.</h2>
+  </div>
+</section>
+
+<!-- 6 · THE CLIMB: the drawing grows with you -->
+<section class="ch ch--climb" data-ch="climb" data-theme="blue" id="climb" data-start="top 20%" style="--len: 230vh">
+  <div class="stage">
+    <canvas class="climb__cv" role="img" aria-label="Over the years you see more of it: the line that crashed, then its file, its service, the whole system with a queue and workers, then that system in three regions where AI cursors type inside the services while you review."></canvas>
+    <ol class="climb__steps">
+      <li data-step="0"><b>Read the error</b><span>Year one</span></li>
+      <li data-step="1"><b>Find the boundary</b><span>Year two</span></li>
+      <li data-step="2"><b>Draw the system</b><span>Year three</span></li>
+      <li data-step="3"><b>Let it type. You decide.</b><span>Now</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 · THE REVIEW -->
+<section class="review" data-theme="paper" id="review">
+  <header class="review__head">
+    <h2>One last review.</h2>
+    <p>Click the line that shouldn't ship.</p>
+  </header>
+  <div class="diff diff--big" data-bug="story" data-ui></div>
+  <div class="review__result" aria-live="polite"></div>
+</section>
+
+<!-- 8 · CLOSING: the cursor becomes the way forward -->
+<section class="ch ch--close" data-ch="close" data-theme="paper" data-start="top 30%" id="close" style="--len: 200vh">
+  <div class="stage">
+    <div class="close__fill" aria-hidden="true"></div>
+    <p class="close__a"><span class="close__typed"></span></p>
+    <p class="close__b"><span class="w">You</span> <span class="w">decide</span> <span class="w">what</span> <span class="w">it's</span> <span class="w nw">for.<span class="close__slot"></span></span></p>
+    <a class="close__go" href="roadmap.html"><span class="close__say">Eight levels. Real exercises.</span><span class="close__word">Begin</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36 36 12M16 12h20v20" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__name">stack trace<span class="cur" aria-hidden="true"></span></div>
+  <div class="foot__row">
+    <nav class="foot__pages" aria-label="Footer">
+      <a href="roadmap.html">Roadmap</a><a href="bughunt.html">Bug Hunt</a><a href="guide.html">Field Guide</a><a href="manifesto.html">Manifesto</a>
+    </nav>
+    <p class="foot__note">A free, independent field guide. The levels are a way to see where you are, not a certificate. Your progress stays in this browser.</p>
+  </div>
+  <div class="foot__legal"><span>Made with a blinking cursor, 2026.</span><a href="#top">Back to top</a></div>
+</footer>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/story/main.js"></script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

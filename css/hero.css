@@ -1,0 +1,39 @@
+/* Hero B+: the amber poster and the shot through the cursor. */
+.ch--hero { background: var(--void); color: var(--void-ink); }
+.ch--hero .stage { display: block; padding: 0; }
+.hx__iris { position: absolute; inset: 0; background: var(--amber); clip-path: inset(50% 50% 50% 50%); }
+.hx__poster { position: absolute; inset: 0; color: #0d0a02; transform-origin: 0 0; will-change: transform; }
+.hx__w { position: absolute; margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: -0.065em; line-height: .8; white-space: nowrap; font-size: 18vw; }
+.hx__w span { display: inline-block; font-variation-settings: 'wght' var(--wg, 800), 'wdth' var(--wd, 100); opacity: var(--on, 0); }
+.hx__w.rot { transform: rotate(-90deg); transform-origin: left top; }
+.hx__ink { display: inline-block; width: .26em; height: .6em; margin-left: .07em; background: #0d0a02; vertical-align: 0.02em; }
+.hx__lede { position: absolute; left: var(--margin); bottom: 7vh; margin: 0; max-width: 22ch; font: 600 clamp(19px, 1.7vw, 28px)/1.15 var(--display); letter-spacing: -0.02em; opacity: 0; }
+.hx__go { position: absolute; right: var(--margin); bottom: 7vh; background: #0d0a02; color: var(--amber); opacity: 0; }
+.hx__go:hover, .hx__go:focus-visible { background: #fff7e0; color: #0d0a02; }
+.hx__cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* the replica of the first editor: laid out exactly like the hello chapter's stage */
+.hx__hello { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: clamp(20px, 3vh, 40px); padding: 80px var(--margin) 40px; visibility: hidden; pointer-events: none; }
+.hx__hello .editor__code code { opacity: 0; }
+
+/* Hello overlaps the hero's last screen and stays invisible until it pins: then its real editor takes over in
+   the same place, so the hand-off cannot be seen. */
+.ch--hello { margin-top: -100vh; margin-top: -100svh; background: transparent; }
+.ch--hello .stage { visibility: hidden; background: var(--void); }
+.ch--hello.is-stuck .stage { visibility: visible; }
+html:not(.js) .ch--hello { margin-top: 0; } html:not(.js) .ch--hello .stage { visibility: visible; }
+.hello__mc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ch--hello .hello__title, .ch--hello .editor { position: relative; z-index: 1; }
+
+/* nav on the amber poster: ink, and the mark's cursor turns ink too */
+body[data-nav-l="amber"] .nav__mark { color: #0d0a02; background: var(--amber); box-shadow: 0 0 0 6px var(--amber); } /* a chip, so it reads over the black letters too */
+body[data-nav-l="amber"] .nav__mark .cur { background: #0d0a02; }
+body[data-nav-r="amber"] .nav__links, body[data-nav-r="amber"] .nav__menu { color: #0d0a02; background: var(--amber); box-shadow: 0 0 0 6px var(--amber); }
+body[data-nav-r="amber"] .nav .btn { background: #0d0a02; color: var(--amber); }
+
+@media (max-width: 700px) {
+  .hx__lede { top: 81vh; bottom: auto; }
+  .hx__go { bottom: 28px; }
+}
+html:not(.js) .hx__iris { clip-path: none; } html:not(.js) .hx__w span, html:not(.js) .hx__lede, html:not(.js) .hx__go { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hx__iris { clip-path: none !important; } }
+.hx__hello .editor__code code, .hx__hello .ghost, .hx__hello .typed { transition: none; } /* the code must appear the frame the glyphs land */

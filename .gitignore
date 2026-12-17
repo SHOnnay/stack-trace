@@ -1,0 +1,6 @@
+node_modules/
+.taste-skill/
+renders/video-tmp/
+release/
+.DS_Store
+*.zip

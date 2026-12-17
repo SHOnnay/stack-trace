@@ -1,0 +1,11 @@
+/* Trace chapter: the transit map (owned by the trace chapter). The canvas draws everything; the DOM keeps the
+   reading line and an accessible title. Overrides the older SVG trace rules in story.css. */
+.ch--trace { background: var(--blue-deep); }
+.ch--trace .stage { background: #1a0402; }
+.ch--trace .tr__bg, .ch--trace .tr__svg, .ch--trace .tr__head { display: none; }
+.tr__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tr__read {
+  position: absolute; left: var(--margin); top: 84px; z-index: 2; margin: 0;
+  font-size: clamp(28px, 3.4vw, 56px); line-height: 1.02; color: #fff; max-width: 16ch;
+}
+@media (max-width: 699px) { .tr__read { top: 76px; font-size: 30px; } }

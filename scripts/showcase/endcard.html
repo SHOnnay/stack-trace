@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STACK TRACE end card</title>
+<!-- Video end card, rendered frame by frame by scripts/showcase/render.mjs. window.__frame(k) draws progress k (0..1).
+     ?url= adds the website address; ?short=1 is the teaser's quicker version. -->
+<link rel="stylesheet" href="../../css/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0a02; }
+  body { font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #efeee9; }
+  .st { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 7.5vw; }
+  .line { font-weight: 800; letter-spacing: -0.045em; line-height: .98; font-size: min(7.2vw, 6.2vh * 1.9); margin: 0; white-space: nowrap; }
+  .v .line { font-size: 11.5vw; white-space: normal; }
+  .a { color: #efeee9; } .b { color: #ffb21a; }
+  .cur { display: inline-block; width: .42em; height: .78em; background: #ffb21a; vertical-align: -0.04em; margin-left: .06em; }
+  .id { position: absolute; inset: 0; background: #ffb21a; color: #0d0a02; clip-path: inset(var(--t, 50%) var(--r, 50%) var(--b, 50%) var(--l, 50%)); }
+  .id .mark { position: absolute; left: 7.5vw; bottom: 18vh; font-weight: 800; letter-spacing: -0.065em; line-height: .8; font-size: 17vw; margin: 0; }
+  .v .id .mark { font-size: 26vw; bottom: 30vh; line-height: .84; }
+  .id .mark .cur { background: #0d0a02; }
+  .id .url { position: absolute; left: 7.7vw; bottom: 9vh; font: 600 2.1vw/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: -0.01em; }
+  .v .id .url { font-size: 4.4vw; bottom: 17vh; }
+  .id .sub { position: absolute; right: 7.5vw; bottom: 9vh; font-weight: 700; font-size: 1.7vw; text-align: right; }
+  .v .id .sub { right: auto; left: 7.7vw; bottom: 11vh; font-size: 4.2vw; text-align: left; }
+</style>
+</head>
+<body>
+<div class="st"><p class="line a"><span id="l1"></span></p><p class="line b"><span id="l2"></span><span class="cur" id="c1"></span></p></div>
+<div class="id" id="id"><p class="mark">STACK<br>TRACE<span class="cur"></span></p><p class="url" id="url"></p><p class="sub">Learning to code when the machine already can.</p></div>
+<script>
+  const q = new URLSearchParams(location.search), short = q.has('short');
+  if (innerHeight > innerWidth) document.body.classList.add('v');
+  document.getElementById('url').textContent = q.get('url') || '';
+  const L1 = 'The machine writes the code.', L2 = "You decide what it's for.";
+  const ph = (k, a, b) => Math.min(1, Math.max(0, (k - a) / (b - a)));
+  const io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  window.__frame = k => {
+    const [t1, t2, hold, iris] = short ? [[0, .2], [.22, .42], .5, [.52, .66]] : [[0, .2], [.24, .44], .52, [.56, .7]];
+    l1.textContent = L1.slice(0, Math.round(L1.length * ph(k, ...t1)));
+    l2.textContent = L2.slice(0, Math.round(L2.length * ph(k, ...t2)));
+    c1.style.opacity = k < t2[0] ? (ph(k, ...t1) >= 1 ? (Math.floor(k * 40) % 2 ? 1 : 0) : 1) : k > t2[1] && k < hold ? (Math.floor(k * 30) % 2 ? 1 : 0.15) : 1;
+    // the amber identity opens from the cursor, the way the site opens
+    const r = c1.getBoundingClientRect(), e = io(ph(k, ...iris)), W = innerWidth, H = innerHeight;
+    const s = id.style;
+    s.setProperty('--t', `${r.top * (1 - e)}px`); s.setProperty('--l', `${r.left * (1 - e)}px`);
+    s.setProperty('--b', `${(H - r.bottom) * (1 - e)}px`); s.setProperty('--r', `${(W - r.right) * (1 - e)}px`);
+    s.visibility = k >= iris[0] ? 'visible' : 'hidden';
+  };
+  document.fonts.ready.then(() => { window.__frame(0); document.documentElement.dataset.ready = '1'; });
+</script>
+</body>
+</html>

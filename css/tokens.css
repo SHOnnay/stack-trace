@@ -1,0 +1,29 @@
+/* STACK TRACE — tokens. The amber cursor is the human; every chapter keeps it. */
+:root {
+  /* the human */
+  --amber: #ffb21a;
+  --amber-deep: #c77d00;
+
+  /* chapter grounds, following the story arc */
+  --void: #0c0c0d;        --void-ink: #efeee9;   --void-soft: #8d8c87;
+  --flood: #07061a;       --cyan: #2ef2ff;       --violet: #9b6bff;
+  --clean: #f4f5f7;       --clean-ink: #15171c;  --clean-soft: #6a707c;  --clean-ui: #ffffff;  --clean-accent: #2f6bff;  --clean-line: #e3e6ec;
+  --alarm: #ff3b1f;       --alarm-deep: #1a0402; --alarm-ink: #fff1ee;
+  --blue: #0f2f9e;        --blue-deep: #0a1f6e;  --blue-line: #e8eeff;   --blue-soft: #9fb3f5;
+  --paper: #efede7;       --paper-2: #e4e1d8;    --ink: #0b1d5c;         --ink-soft: #4a5684;
+  --electric: #2436ff;    --bug: #e5301a;        --ok: #1d7a46;
+
+  /* type */
+  --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --text: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --code: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.2rem + 4.2vw, 5rem);
+  --step-giant: clamp(5.5rem, 15vw, 16rem);
+
+  --margin: clamp(16px, 2.4vw, 32px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
